@@ -405,23 +405,23 @@ def softmax(x):
 
 if __name__ == '__main__':
     simStart = 1
-    Nsim = 100
+    Nsim = 1        #模拟的轮数
 
     tStart = 0
-    T = 200000
+    T = 20000       #单轮模拟的最大时间步数
 
     lr = 0.05
         
     algoName = 'Qpast1-b'
 
-    Nact = 2
+    Nact = 2        #单次博弈中的智能体个数
     gameName = 'PD2'
 
-    Nagent = 100
-    roundsG = 1500
+    Nagent = 100    #智能体个数
+    roundsG = 1500  #PD博弈次数
     
     Prob0 = 0.5
-    Prob1 = 0.1
+    Prob1 = 0.1     #结构更新和策略更新的比例
     
     mainTrain(gameName, Nact, roundsG, algoName, lr, Nagent, simStart, Nsim, tStart, T, Prob0, Prob1)
 

@@ -20,7 +20,7 @@ class Agent36b:
         self.Q[0] = np.zeros(2, dtype=np.float32)  # (link? 0:N; 1:Y) | opponent C
         self.Q[1] = np.zeros(2, dtype=np.float32)  # (link? 0:N; 1:Y) | opponent D
         self.Q[100] = np.zeros(env.Nact, dtype=np.float32)  # (break? 0:N; 1:Y) | opponent C
-        self.Q[101] = np.zeros(env.Nact, dtype=np.float32)  # (break? 0:N; 1:Y) | opponent C
+        self.Q[101] = np.zeros(env.Nact, dtype=np.float32)  # (break? 0:N; 1:Y) | opponent D
         self.Q[200] = np.zeros(env.Nact, dtype=np.float32)  # (PD? 0:C; 1:D) | opponent C
         self.Q[201] = np.zeros(env.Nact, dtype=np.float32)  # (PD? 0:C; 1:D) | opponent D
         # self.Q[200] = np.zeros(env.Nact, dtype=np.float32)  # (PD? 0:C; 1:D) | opponent C
@@ -72,6 +72,7 @@ class Agent36b:
         softmax = numerator / denominator
         return softmax
 
+    #玻尔兹曼探索
     def getAction(self, s): # all actions are legal
         policyS = self.getPolicy(s)
         action = np.random.choice(len(policyS), p=policyS)
